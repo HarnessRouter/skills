@@ -127,7 +127,7 @@ Elements with stable IDs return `@attr=value` paths instead of positional indice
 /comments/comment[@commentId=1]                    # Word comment
 ```
 
-PPT also accepts `@name=` (e.g. `shape[@name=Title 1]`), with morph `!!` prefix awareness. Elements without stable IDs (slide, run, tr/tc, row) fall back to positional indices.
+PPT also accepts `@name=` (e.g. `shape[@name=Title 1]`), with awareness of morph's double-bang prefix (!! before a name). Elements without stable IDs (slide, run, tr/tc, row) fall back to positional indices.
 
 ### query
 
