@@ -103,10 +103,11 @@ def cmd_stamp(a) -> int:
     buf.seek(0)
     overlay = PdfReader(buf).pages[0]
 
+    # Each page is added to the writer first and merged there: pypdf 7 refuses to change the contents of a page that
+    # belongs to no writer (merge_page on a reader's page raises DeprecationError), and 5 and 6 accept this as well.
     out = PdfWriter()
     for p in r.pages:
-        p.merge_page(overlay)
-        out.add_page(p)
+        out.add_page(p).merge_page(overlay)
     with open(a.output, "wb") as fh:
         out.write(fh)
     print(f"wrote {a.output} — stamped {len(r.pages)} page(s) with {a.text!r}")
